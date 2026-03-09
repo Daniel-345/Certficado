@@ -1,0 +1,35 @@
+# Sistema simple de banco
+
+saldo = 1000  # saldo inicial
+
+while True:
+    print("\n=== BANCO DIGITAL ===")
+    print("1. Consultar saldo")
+    print("2. Depositar dinero")
+    print("3. Retirar dinero")
+    print("4. Salir")
+
+    opcion = int(input("Seleccione una opción: "))
+
+    if opcion == 1:
+        print("Tu saldo actual es: $", saldo)
+
+    elif opcion == 2:
+        deposito = float(input("Cantidad a depositar: $"))
+        saldo += deposito
+        print("Depósito realizado con éxito.")
+
+    elif opcion == 3:
+        retiro = float(input("Cantidad a retirar: $"))
+        if retiro <= saldo:
+            saldo -= retiro
+            print("Retiro realizado con éxito.")
+        else:
+            print("Fondos insuficientes.")
+
+    elif opcion == 4:
+        print("Gracias por usar el banco.")
+        break
+
+    else:
+        print("Opción no válida.")
